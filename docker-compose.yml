@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/OWNER/hpi-maker-memories:latest
+    image: ghcr.io/makeruniverse/maker-wall:latest
     build: .
     ports:
       - "${PORT:-3000}:3000"

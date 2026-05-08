@@ -42,7 +42,8 @@ app.post('/api/upload', requireAuth, upload.single('image'), async (req, res) =>
     gallery.addImage(title, result.path);
     res.json({ ok: true, path: result.path });
   } catch (err) {
-    res.status(500).json({ error: 'Upload failed' });
+    console.error('Upload failed:', err);
+    res.status(500).json({ error: 'Upload failed', detail: err.message });
   }
 });
 
